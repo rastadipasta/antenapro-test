@@ -25,7 +25,7 @@ export default function Home() {
         <div className="shell hero-copy">
           <p className="eyebrow">Zagreb i šire · Dolazak po dogovoru</p>
           <RotatingHeroTitle items={heroPrompts} />
-          <p className="hero-lead">Montiramo antene, postavljamo Starlink i Wi-Fi mreže i montiramo televizore. Videonadzor ugrađuje naš ovlašteni partner. Možete nam se javiti i kad postojeća oprema prestane raditi.</p>
+          <p className="hero-lead">Montiramo antene, postavljamo Starlink i Wi-Fi mreže i montiramo televizore. Možete nam se javiti i kad postojeća oprema prestane raditi.</p>
           <div className="hero-actions"><Link className="button button-primary" href="/kontakt">Zatražite procjenu <Arrow /></Link><a className="button button-ghost" href={contact.phoneHref}>{contact.phoneLabel}</a></div>
         </div>
         <StatsCounters className="hero-proof shell" metrics={siteMetrics.slice(0, 3)} variant="compact">
