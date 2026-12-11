@@ -168,9 +168,10 @@ export const siteMetrics: readonly SiteMetric[] = [
 ];
 
 export const aboutSiteMetrics: readonly SiteMetric[] = [
-  { value: 2017, label: "godina osnivanja" },
-  { value: services.length, label: "područja usluga" },
-  { value: 2, label: "partnerska operatora" },
+  { value: 20, suffix: "+", label: "godina iskustva" },
+  { value: 2000, suffix: "+", label: "zadovoljnih klijenata" },
+  { value: 24, suffix: " h", label: "tipičan odaziv" },
+  { value: 2, label: "ovlaštena partnera" },
 ];
 
 export const PRIMARY_ROUTES = [
