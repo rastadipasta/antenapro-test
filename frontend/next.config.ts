@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
       source: "/:path*",
       headers: [
         { key: "Content-Security-Policy", value: policy },
+        ...(process.env.VERCEL_ENV === "preview" ? [{
+          key: "Content-Security-Policy-Report-Only",
+          value: "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://www.googletagmanager.com; report-uri /api/csp-report",
+        }] : []),
         { key: "X-Frame-Options", value: "DENY" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
