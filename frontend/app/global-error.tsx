@@ -10,7 +10,7 @@ export default function GlobalError({
         <html>
             <body>
                 <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-                    <h2 style={{ color: "red" }}>Nešto je pošlo po zlu (Global Error)</h2>
+                    <h2 style={{ color: "red" }}>Stranica se nije učitala</h2>
                     <p style={{ marginTop: "1rem" }}>Pokušajte ponovno. Ako se problem nastavi, javite nam se telefonom.</p>
                     <button
                         style={{

@@ -34,14 +34,14 @@ export async function POST(req: NextRequest) {
     } else {
       console.error("Web3Forms error:", data);
       return NextResponse.json(
-        { error: "Greška pri slanju. Molimo pokušajte ponovo." },
+        { error: "Poruka nije poslana. Pokušajte ponovno." },
         { status: 500 }
       );
     }
   } catch (err) {
     console.error("Contact API error:", err);
     return NextResponse.json(
-      { error: "Greška pri slanju e-maila. Molimo pokušajte ponovo." },
+      { error: "Slanje e-pošte nije uspjelo. Pokušajte ponovno." },
       { status: 500 }
     );
   }

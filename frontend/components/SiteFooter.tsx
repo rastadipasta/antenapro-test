@@ -1,3 +1,4 @@
+import { CookieSettings } from "./CookieBanner";
 import Image from "next/image";
 import Link from "next/link";
 import { contact, services } from "@/lib/site-data";
@@ -9,7 +10,7 @@ export default function SiteFooter() {
       <div className="footer-grid shell">
         <div className="footer-brand">
           <Image src="/images/logo-nav-transparent.png" alt="AntenaPRO" width={112} height={102} />
-          <p>Tehnička rješenja koja osiguravaju stabilan signal, sigurnost i povezanost.</p>
+          <p>Montaža i servis antena, mreža i sustava videonadzora u Zagrebu i okolici.</p>
           <ThemeButton />
         </div>
         <div>
@@ -17,7 +18,7 @@ export default function SiteFooter() {
           {services.slice(0, 4).map((service) => <Link key={service.slug} href={`/usluge/${service.slug}`}>{service.shortTitle}</Link>)}
         </div>
         <div>
-          <h2>AntenaPRO</h2>
+          <h2>AntenaPRO</h2><Link href="/kontakt#podaci">Podaci o društvu</Link><Link href="/kontakt#prigovor">Pisani prigovor</Link><CookieSettings />
           <Link href="/o-nama">O nama</Link>
           <Link href="/projekti">Projekti</Link>
           <Link href="/kontakt">Kontakt</Link>

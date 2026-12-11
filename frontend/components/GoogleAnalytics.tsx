@@ -10,9 +10,8 @@ export default function GoogleAnalytics({ gaId }: { gaId: string | undefined }) 
     // Check initial consent status
     const checkConsent = () => {
       const consent = localStorage.getItem("antenapro-cookie-consent");
-      if (consent === "all") {
-        setConsentGranted(true);
-      }
+      if (gaId) Reflect.set(window, "ga-disable-" + gaId, consent !== "all");
+      setConsentGranted(consent === "all");
     };
 
     checkConsent();
@@ -23,8 +22,9 @@ export default function GoogleAnalytics({ gaId }: { gaId: string | undefined }) 
     };
 
     window.addEventListener("consentUpdated", handleConsentUpdate);
-    return () => window.removeEventListener("consentUpdated", handleConsentUpdate);
-  }, []);
+    window.addEventListener("storage", handleConsentUpdate);
+    return () => { window.removeEventListener("consentUpdated", handleConsentUpdate); window.removeEventListener("storage", handleConsentUpdate); };
+  }, [gaId]);
 
   if (!gaId || !consentGranted) return null;
 

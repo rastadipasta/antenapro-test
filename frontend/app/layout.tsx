@@ -16,11 +16,11 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, view
 export const metadata: Metadata = {
   metadataBase: new URL("https://antenapro.hr"),
   title: { default: "AntenaPRO – Antene, internet i sigurnosni sustavi", template: "%s | AntenaPRO" },
-  description: "Profesionalna montaža antena, Starlinka, Wi-Fi mreža, videonadzora i multimedije. 20+ godina iskustva i odaziv unutar 24 sata.",
+  description: "Montiramo i servisiramo antene, Starlink, Wi-Fi mreže, videonadzor i multimedijsku opremu. Termin montaže dogovaramo prema lokaciji.",
   keywords: ["montaža antena", "Starlink montaža", "videonadzor", "Wi-Fi mreže", "Zagreb", "AntenaPRO"],
   alternates: { canonical: "/" },
-  openGraph: { title: "AntenaPRO – Pouzdan signal. Stručna izvedba.", description: "Tehnička rješenja za stabilan signal, povezivost i sigurnost.", type: "website", locale: "hr_HR", siteName: "AntenaPRO", images: [{ url: "https://antenapro-test.vercel.app/images/og-antenapro.png", width: 1200, height: 630, alt: "AntenaPRO – pouzdan signal i stručna izvedba" }] },
-  twitter: { card: "summary_large_image", title: "AntenaPRO – Pouzdan signal. Stručna izvedba.", description: "Tehnička rješenja za stabilan signal, povezivost i sigurnost.", images: ["https://antenapro-test.vercel.app/images/og-antenapro.png"] },
+  openGraph: { title: "AntenaPRO – montaža i servis u Zagrebu i okolici", description: "Montaža i servis antena, Starlinka, Wi-Fi mreža i videonadzora u Zagrebu i okolici.", type: "website", locale: "hr_HR", siteName: "AntenaPRO", images: [{ url: "https://antenapro-test.vercel.app/images/og-antenapro.png", width: 1200, height: 630, alt: "AntenaPRO" }] },
+  twitter: { card: "summary_large_image", title: "AntenaPRO – montaža i servis u Zagrebu i okolici", description: "Montaža i servis antena, Starlinka, Wi-Fi mreža i videonadzora u Zagrebu i okolici.", images: ["https://antenapro-test.vercel.app/images/og-antenapro.png"] },
   robots: { index: true, follow: true },
 };
 

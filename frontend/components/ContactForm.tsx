@@ -34,7 +34,7 @@ export default function ContactForm() {
       if (!response.ok) throw new Error("Poruka nije poslana. Pokušajte ponovno ili nas nazovite.");
       form.reset();
       captchaRef.current?.reset();
-      setMessage({ type: "success", text: "Hvala! Vaš upit je poslan. Javit ćemo se u najkraćem roku." });
+      setMessage({ type: "success", text: "Hvala na upitu. Javit ćemo vam se." });
     } catch (error) {
       setMessage({ type: "error", text: error instanceof Error ? error.message : "Došlo je do pogreške." });
       captchaRef.current?.reset();
@@ -53,9 +53,9 @@ export default function ContactForm() {
         <label>E-mail<input name="email" type="email" autoComplete="email" required placeholder="ivan@email.hr" /></label>
         <label>Telefon<input name="telefon" type="tel" autoComplete="tel" placeholder="09x xxx xxxx" /></label>
       </div>
-      <label>Kako vam možemo pomoći?<textarea name="poruka" required rows={6} placeholder="Ukratko opišite lokaciju i potrebnu uslugu..." /></label>
+      <label>Kako vam možemo pomoći?<textarea name="poruka" required rows={6} placeholder="U kojem ste mjestu i što trebate?" /></label>
       <div className="captcha-wrap"><ReCAPTCHA ref={captchaRef} sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""} /></div>
-      <button className="button button-primary form-submit" disabled={sending}>{sending ? "Slanje…" : "Pošalji upit"}<span aria-hidden="true">↗</span></button>
+      <button className="button button-primary form-submit" disabled={sending}>{sending ? "Slanje…" : "Pošaljite upit"}<span aria-hidden="true">↗</span></button>
       {message && <p className={`form-status ${message.type}`} role="status">{message.text}</p>}
     </form>
   );

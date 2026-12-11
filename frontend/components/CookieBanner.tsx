@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 
 const subscribeConsent = (callback: () => void) => {
@@ -10,31 +10,43 @@ const subscribeConsent = (callback: () => void) => {
 };
 const getConsentSnapshot = () => localStorage.getItem("antenapro-cookie-consent") === null;
 
+export function CookieSettings() {
+  return <button type="button" onClick={() => window.dispatchEvent(new Event("openCookieSettings"))}>Postavke kolačića</button>;
+}
+
 export default function CookieBanner() {
+  const [editing, setEditing] = useState(false);
+  useEffect(() => {
+    const open = () => setEditing(true);
+    window.addEventListener("openCookieSettings", open);
+    return () => window.removeEventListener("openCookieSettings", open);
+  }, []);
   const show = useSyncExternalStore(subscribeConsent, getConsentSnapshot, () => false);
 
   const acceptAll = () => {
     localStorage.setItem("antenapro-cookie-consent", "all");
+    setEditing(false);
     window.dispatchEvent(new Event("consentUpdated"));
   };
 
   const acceptNecessary = () => {
     localStorage.setItem("antenapro-cookie-consent", "necessary");
+    setEditing(false);
     window.dispatchEvent(new Event("consentUpdated"));
   };
 
-  if (!show) return null;
+  if (!show && !editing) return null;
 
   return (
     <div className="cookie-banner-overlay">
       <div className="cookie-banner">
         <div className="cookie-text">
-          <h3>Postavke kolačića (Cookies)</h3>
+          <h3>Postavke kolačića</h3>
           <p>
-            Naša web stranica koristi kolačiće kako bismo vam pružili najbolje moguće korisničko iskustvo. 
-            Nužni kolačići (npr. Google reCAPTCHA) potrebni su za osnovno funkcioniranje stranice i obranu od spama. 
-            Pritiskom na &quot;Prihvati sve&quot; pristajete na upotrebu svih kolačića.{" "}
-            <Link href="/pravila-o-kolacicima" className="cookie-link">Saznaj više</Link>.
+            Ovdje možete odabrati dopuštate li mjerenje posjećenosti stranice. 
+            Vaš izbor pamtimo, a Google reCAPTCHA štiti obrazac od neželjenih poruka. 
+            Opcijom „Prihvati sve” dopuštate i analitičke kolačiće.{" "}
+            <Link href="/pravila-o-kolacicima" className="cookie-link">Više o kolačićima</Link>.
           </p>
         </div>
         <div className="cookie-actions">

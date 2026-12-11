@@ -15,7 +15,7 @@ export default function Error({
 
     return (
         <div style={{ padding: "2rem", fontFamily: "sans-serif", background: "#fee2e2", minHeight: "100vh" }}>
-            <h2 style={{ color: "red" }}>Dogodila se greška prilikom učitavanja (Route Error)</h2>
+            <h2 style={{ color: "red" }}>Ovu stranicu trenutačno ne možemo prikazati</h2>
             <p style={{ marginTop: "1rem", color: "#7f1d1d" }}>Pokušajte ponovno. Ako se problem ponovi, kontaktirajte nas telefonom.</p>
             <button
                 style={{
