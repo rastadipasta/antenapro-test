@@ -162,10 +162,16 @@ export const contact = {
 };
 
 export const siteMetrics: readonly SiteMetric[] = [
+  { value: 20, suffix: "+", label: "godina iskustva" },
+  { value: 2000, suffix: "+", label: "zadovoljnih klijenata" },
+  { value: 24, suffix: " h", label: "brzi odaziv" },
+];
+
+export const aboutSiteMetrics: readonly SiteMetric[] = [
   { value: 2017, label: "godina osnivanja" },
   { value: services.length, label: "područja usluga" },
+  { value: 2, label: "partnerska operatora" },
 ];
-export const aboutSiteMetrics = [...siteMetrics, { value: 2, label: "partnerska operatora" }];
 
 export const PRIMARY_ROUTES = [
   "/",
